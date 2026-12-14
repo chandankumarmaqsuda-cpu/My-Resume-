@@ -3,137 +3,543 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chandan Kumar - Resume</title>
+
+<title>Chandan Kumar | Professional Resume</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-    font-family:'Segoe UI',Tahoma;
-    background:#f2f3f7;
-    color:#333;
+:root {
+    --bg:#eef2f8;
+    --card:#ffffff;
+    --text:#202938;
+    --navy:#14213d;
+    --blue:#2563eb;
+    --cyan:#06b6d4;
 }
 
-/* ===== LAYOUT ===== */
-.container{
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    transition:.3s;
+}
+
+.container {
     max-width:1100px;
     margin:30px auto;
-    padding:20px;
+    padding:15px;
 }
-header,.section{
-    background:#fff;
-    border-radius:18px;
-    padding:2rem;
-    margin-bottom:2rem;
-    box-shadow:0 8px 25px rgba(0,0,0,0.12);
-}
-header{text-align:center}
 
-/* ===== PROFILE PHOTO ===== */
-.profile-img{
+.resume {
+    background:var(--card);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 45px rgba(0,0,0,.12);
+}
+
+/* HEADER */
+
+.hero {
+    background:linear-gradient(125deg,#101b35,#1d3b67,#087e9b);
+    color:white;
+    padding:45px;
+}
+
+.hero-inner {
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.profile-img {
     width:150px;
     height:150px;
-    margin:0 auto 1rem;
-    border-radius:50%;
+    flex-shrink:0;
+    border-radius:25px;
     overflow:hidden;
+    border:4px solid white;
+    box-shadow:0 10px 25px #0004;
 }
-.profile-img img{
+
+.profile-img img {
     width:100%;
     height:100%;
     object-fit:cover;
 }
 
-/* ===== TEXT ===== */
-h1{font-size:2.3rem}
-.subtitle{color:#666;margin-bottom:1rem}
-
-.contact-header{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:1rem;
-    font-size:.95rem;
-    margin-bottom:1.5rem;
+h1 {
+    font-size:38px;
+    letter-spacing:2px;
 }
 
-/* ===== NEON BUTTONS ===== */
-.social-links{
-    display:flex;
-    justify-content:center;
-    gap:14px;
-    flex-wrap:wrap;
+.tagline {
+    color:#bdeafa;
+    margin:8px 0 18px;
 }
 
-.neon-btn{
+.contact {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 20px;
+}
+
+.contact a {
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.contact a:hover {
+    color:#7de3f2;
+    text-decoration:underline;
+}
+
+/* ACTION AREA */
+
+.actions {
+    padding:22px 15px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    background:#f7f9fc;
+    border-bottom:1px solid #e5eaf2;
+}
+
+/* SOCIAL BUTTONS */
+
+.social-links {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:12px;
+    width:100%;
+}
+
+.social-btn {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    padding:12px 18px;
+    border-radius:30px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+    white-space:nowrap;
+    transition:.3s;
     position:relative;
+    overflow:hidden;
 }
 
-.neon-btn svg{
+.social-btn:hover {
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px #0003;
+}
+
+.fb {
+    background:#1877f2;
+}
+
+.insta {
+    background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);
+}
+
+.wa {
+    background:#20bd5a;
+}
+
+.li {
+    background:#0a66c2;
+}
+
+/* NEON EFFECT */
+
+.social-btn:after {
+    content:"";
     position:absolute;
     inset:0;
-    width:100%;
-    height:100%;
+    border:2px solid rgba(255,255,255,.4);
+    border-radius:30px;
     pointer-events:none;
 }
 
-.neon-btn rect{
-    fill:none;
-    stroke:url(#rgb);
-    stroke-width:3;
-    rx:28;
-    ry:28;
-    animation:spin 4s linear infinite;
-}
+/* OTHER BUTTONS */
 
-.neon-btn a{
+.other-actions {
     display:flex;
+    justify-content:center;
     align-items:center;
-    gap:8px;
-    padding:12px 20px;
-    border-radius:28px;
-    color:#fff;
-    font-weight:600;
-    text-decoration:none;
-    position:relative;
-    z-index:1;
+    gap:12px;
+    flex-wrap:wrap;
 }
 
-.fb{background:#1877f2}
-.insta{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
-.wa{background:#25d366}
-.li{background:#0a66c2}
-
-@keyframes spin{
-    from{stroke-dashoffset:0}
-    to{stroke-dashoffset:-400}
+.utility-btn {
+    padding:11px 20px;
+    border:0;
+    border-radius:30px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+    transition:.3s;
 }
 
-/* ===== SECTIONS ===== */
-h2{
-    border-bottom:2px solid #ddd;
-    margin-bottom:1rem;
-    padding-bottom:.4rem;
+.utility-btn:hover {
+    transform:translateY(-3px);
 }
-ul{margin-left:1.5rem}
-li{margin-bottom:.6rem}
 
-.skills-grid{
+.theme {
+    background:#444;
+}
+
+.pdf {
+    background:#14213d;
+}
+
+.pdf:hover {
+    background:#2563eb;
+}
+
+/* CONTENT */
+
+.content {
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:1rem;
-}
-.skill-box{
-    background:#f4f5fa;
-    padding:1.2rem;
-    border-radius:10px;
+    grid-template-columns:310px 1fr;
 }
 
-footer{
+.sidebar {
+    padding:30px;
+    background:#f8fafd;
+    border-right:1px solid #ddd;
+}
+
+.main {
+    padding:35px;
+}
+
+.section {
+    margin-bottom:30px;
+    break-inside:avoid;
+}
+
+.section h2 {
+    font-size:18px;
+    color:#14213d;
+    margin-bottom:15px;
+    padding-bottom:8px;
+    border-bottom:2px solid #e5eaf2;
+}
+
+.section h2:before {
+    content:"";
+    display:inline-block;
+    width:5px;
+    height:20px;
+    background:linear-gradient(#2563eb,#06b6d4);
+    margin-right:10px;
+    vertical-align:middle;
+    border-radius:5px;
+}
+
+ul {
+    list-style:none;
+}
+
+li {
+    position:relative;
+    padding-left:18px;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+li:before {
+    content:"";
+    position:absolute;
+    left:0;
+    top:9px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#06b6d4;
+}
+
+.section p {
+    font-size:15px;
+    color:#465266;
+}
+
+/* EXPERIENCE */
+
+.job {
+    border-left:3px solid #2563eb;
+    padding-left:20px;
+    margin-bottom:28px;
+}
+
+.job h3 {
+    font-size:18px;
+    color:#202938;
+}
+
+.company {
+    color:#2563eb;
+    font-weight:bold;
+}
+
+.duration {
+    color:#777;
+    font-size:13px;
+    margin:5px 0 12px;
+}
+
+/* EDUCATION */
+
+.edu-item {
+    margin-bottom:15px;
+}
+
+.edu-item strong {
+    display:block;
+}
+
+.edu-item span {
+    color:#777;
+    font-size:13px;
+}
+
+/* LANGUAGES */
+
+.languages {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.languages span {
+    background:#eaf3ff;
+    color:#244d7d;
+    padding:7px 12px;
+    border-radius:8px;
+    font-size:13px;
+}
+
+/* CONTACT LINKS */
+
+.contact-list a {
+    color:#315a8c;
+    text-decoration:none;
+    overflow-wrap:anywhere;
+}
+
+.contact-list a:hover {
+    text-decoration:underline;
+}
+
+/* FOOTER */
+
+footer {
     text-align:center;
-    color:#555;
-    padding:1.5rem;
+    padding:20px;
+    color:#777;
+    font-size:13px;
+}
+
+/* DARK MODE */
+
+body.dark {
+    --bg:#0d1524;
+    --card:#172235;
+    --text:#e8edf5;
+}
+
+body.dark .sidebar,
+body.dark .actions {
+    background:#111c2e;
+}
+
+body.dark .section h2,
+body.dark .job h3 {
+    color:#e4edff;
+}
+
+body.dark .section p,
+body.dark li {
+    color:#c4cede;
+}
+
+body.dark .contact-list a {
+    color:#a9d5ff;
+}
+
+body.dark .languages span {
+    background:#243a58;
+    color:white;
+}
+
+body.dark .edu-item strong {
+    color:white;
+}
+
+body.dark .company {
+    color:#65b6ff;
+}
+
+/* BACK TO TOP */
+
+#backTop {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:45px;
+    height:45px;
+    border:0;
+    border-radius:50%;
+    background:#2563eb;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    display:none;
+    z-index:99;
+    box-shadow:0 5px 15px #0003;
+}
+
+#backTop.show {
+    display:block;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+
+    .container {
+        margin:10px auto;
+        padding:5px;
+    }
+
+    .hero {
+        padding:30px 15px;
+    }
+
+    .hero-inner {
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .profile-img {
+        width:130px;
+        height:130px;
+    }
+
+    h1 {
+        font-size:29px;
+    }
+
+    .contact {
+        justify-content:center;
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .content {
+        grid-template-columns:1fr;
+    }
+
+    .sidebar {
+        border-right:0;
+        border-bottom:1px solid #ddd;
+    }
+
+    .main {
+        padding:25px;
+    }
+
+    .social-links {
+        gap:5px;
+        overflow-x:auto;
+        justify-content:flex-start;
+        padding:5px 2px 12px;
+        scrollbar-width:thin;
+    }
+
+    .social-btn {
+        padding:10px 11px;
+        font-size:11px;
+        gap:5px;
+        flex-shrink:0;
+    }
+
+    .other-actions {
+        gap:10px;
+    }
+
+    .utility-btn {
+        font-size:12px;
+        padding:10px 15px;
+    }
+}
+
+/* PDF PRINT */
+
+@media print {
+
+    @page {
+        size:A4;
+        margin:10mm;
+    }
+
+    body {
+        background:white;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    .container {
+        width:100%;
+        margin:0;
+        padding:0;
+    }
+
+    .resume {
+        box-shadow:none;
+        border-radius:0;
+    }
+
+    .actions,
+    #backTop {
+        display:none !important;
+    }
+
+    .content {
+        grid-template-columns:29% 71%;
+    }
+
+    .sidebar {
+        padding:20px;
+    }
+
+    .main {
+        padding:25px;
+    }
+
+    .section,
+    .job {
+        break-inside:avoid;
+    }
 }
 </style>
 </head>
@@ -142,147 +548,391 @@ footer{
 
 <div class="container">
 
-<header>
+<article class="resume">
 
-    <!-- PROFILE PHOTO -->
-    <div class="profile-img">
-        <img src="IMG_20260116_030956.jpg" alt="Chandan Kumar">
-    </div>
+<!-- HEADER -->
 
-    <h1>Chandan Kumar</h1>
-    <p class="subtitle">Computer Operator | Entry-Level Web & UI Learner</p>
+<header class="hero">
 
-    <div class="contact-header">
-        <span>📞 +91 72739 22192</span>
-        <span>✉️ chandankumarmaqsuda@gmail.com</span>
-        <span>📍 Madhubani, Bihar</span>
-    </div>
+<div class="hero-inner">
 
-    <!-- SVG GRADIENT -->
-    <svg width="0" height="0">
-        <defs>
-            <linearGradient id="rgb" gradientUnits="userSpaceOnUse"
-                x1="0" y1="0" x2="400" y2="0">
-                <stop offset="0%" stop-color="red"/>
-                <stop offset="25%" stop-color="orange"/>
-                <stop offset="50%" stop-color="yellow"/>
-                <stop offset="75%" stop-color="cyan"/>
-                <stop offset="100%" stop-color="magenta"/>
-            </linearGradient>
-        </defs>
-    </svg>
+<div class="profile-img">
+<img src="profile.jpg" alt="Chandan Kumar">
+</div>
 
-    <!-- SOCIAL BUTTONS -->
-    <div class="social-links">
+<div>
 
-        <div class="neon-btn">
-            <svg viewBox="0 0 200 60">
-                <rect x="3" y="3" width="194" height="54"/>
-            </svg>
-            <a class="fb"
-               href="https://www.facebook.com/share/1CeKa1Ksn9/"
-               target="_blank">
-               <i class="fab fa-facebook-f"></i> Facebook
-            </a>
-        </div>
+<h1>CHANDAN KUMAR</h1>
 
-        <div class="neon-btn">
-            <svg viewBox="0 0 200 60">
-                <rect x="3" y="3" width="194" height="54"/>
-            </svg>
-            <a class="insta"
-               href="https://www.instagram.com/chandan123_official?igsh=bjd5amo4aTE3emc="
-               target="_blank">
-               <i class="fab fa-instagram"></i> Instagram
-            </a>
-        </div>
+<p class="tagline">
+Bar Cashier & Inventory Incharge | Counter Sales Executive
+</p>
 
-        <div class="neon-btn">
-            <svg viewBox="0 0 200 60">
-                <rect x="3" y="3" width="194" height="54"/>
-            </svg>
-            <a class="wa"
-               href="https://wa.me/917273922192"
-               target="_blank">
-               <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
-        </div>
+<div class="contact">
 
-        <div class="neon-btn">
-            <svg viewBox="0 0 200 60">
-                <rect x="3" y="3" width="194" height="54"/>
-            </svg>
-            <a class="li"
-               href="https://www.linkedin.com/in/chandan-kumar-6b7801182?trk=contact-info"
-               target="_blank">
-               <i class="fab fa-linkedin-in"></i> LinkedIn
-            </a>
-        </div>
+<a href="tel:+917273922192">
+<i class="fa-solid fa-phone"></i>
++91 72739 22192
+</a>
 
-    </div>
+<a href="mailto:chandankumarmaqsuda@gmail.com">
+<i class="fa-solid fa-envelope"></i>
+chandankumarmaqsuda@gmail.com
+</a>
 
+<a href="https://www.google.com/maps/search/?api=1&query=Maksuda+Sakri+Madhubani+Bihar"
+target="_blank">
+<i class="fa-solid fa-location-dot"></i>
+Madhubani, Bihar
+</a>
+
+</div>
+
+</div>
+</div>
 </header>
 
+<!-- SOCIAL MEDIA AND BUTTONS -->
+
+<div class="actions">
+
+<div class="social-links">
+
+<a class="social-btn fb"
+href="https://www.facebook.com/share/1CeKa1Ksn9/"
+target="_blank"
+rel="noopener noreferrer">
+
+<i class="fab fa-facebook-f"></i>
+Facebook
+
+</a>
+
+<a class="social-btn insta"
+href="https://www.instagram.com/chandan123_official"
+target="_blank"
+rel="noopener noreferrer">
+
+<i class="fab fa-instagram"></i>
+Instagram
+
+</a>
+
+<a class="social-btn wa"
+href="https://wa.me/917273922192"
+target="_blank"
+rel="noopener noreferrer">
+
+<i class="fab fa-whatsapp"></i>
+WhatsApp
+
+</a>
+
+<a class="social-btn li"
+href="https://www.linkedin.com/in/chandan-kumar-6b7801182"
+target="_blank"
+rel="noopener noreferrer">
+
+<i class="fab fa-linkedin-in"></i>
+LinkedIn
+
+</a>
+
+</div>
+
+<!-- PDF AND DARK MODE SEPARATE -->
+
+<div class="other-actions">
+
+
+<button class="utility-btn pdf" onclick="window.print()">
+
+<i class="fas fa-file-pdf"></i>
+Download PDF
+
+</button>
+
+</div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="content">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
 <section class="section">
-<h2>Career Objective</h2>
+
+<h2>CONTACT</h2>
+
+<ul class="contact-list">
+
+<li>
+<a href="tel:+917273922192">
++91 72739 22192
+</a>
+</li>
+
+<li>
+<a href="mailto:chandankumarmaqsuda@gmail.com">
+chandankumarmaqsuda@gmail.com
+</a>
+</li>
+
+<li>
+<a href="https://www.google.com/maps/search/?api=1&query=Maksuda+Sakri+Madhubani+Bihar"
+target="_blank">
+
+Vill + Post Maksuda, PS Sakri,
+Madhubani, Bihar – 847234
+
+</a>
+</li>
+
+</ul>
+
+</section>
+
+<section class="section">
+
+<h2>EDUCATION</h2>
+
+<div class="edu-item">
+
+<strong>ADCA – Computer Course</strong>
+<span>2022</span>
+
+</div>
+
+<div class="edu-item">
+
+<strong>12th Intermediate</strong>
+<span>Bihar Board – 2019</span>
+
+</div>
+
+<div class="edu-item">
+
+<strong>10th Matric</strong>
+<span>Bihar Board – 2017</span>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>KEY SKILLS</h2>
+
+<ul>
+
+<li>Cash Handling & Billing</li>
+<li>Liquor Inventory Management</li>
+<li>Stock Register Maintenance</li>
+<li>Counter Sales & Customer Service</li>
+<li>Customer Service & Teamwork</li>
+<li>MS Word & Excel (Basic)</li>
+<li>Computer & Billing Knowledge</li>
+<li>Order Packing & Dispatch</li>
+<li>Incoming Stock Handling</li>
+
+</ul>
+
+</section>
+
+<section class="section">
+
+<h2>LANGUAGES</h2>
+
+<div class="languages">
+
+<span>Hindi</span>
+<span>Maithili</span>
+<span>Bhojpuri</span>
+<span>Marathi</span>
+<span>Basic English</span>
+
+</div>
+
+</section>
+
+</aside>
+
+<!-- RIGHT CONTENT -->
+
+<main class="main">
+
+<section class="section">
+
+<h2>PROFESSIONAL SUMMARY</h2>
+
 <p>
-Motivated and responsible candidate seeking an entry-level opportunity where I can apply my computer knowledge, basic web skills, and operational experience while continuously learning and growing.
+
+Dedicated and hardworking professional with 2 years of experience
+in Bar Cashier, Inventory Management, and Kitchen Operations,
+along with 6 months of experience as a Counter Sales Executive.
+
+Skilled in liquor sales, cash handling, billing, customer service,
+order packing and dispatch, stock management, inventory arrangement,
+and incoming stock handling.
+
+Experienced in busy work environments while maintaining hygiene,
+accurate billing, proper stock organization, and customer satisfaction.
+
 </p>
+
 </section>
 
 <section class="section">
-<h2>Professional & Coding Experience</h2>
-<ul>
-<li>HTML5 & CSS3 responsive web pages</li>
-<li>Resume and portfolio website design</li>
-<li>Basic JavaScript for simple interactions</li>
-<li>GitHub Pages hosting (basic)</li>
-</ul>
-</section>
 
-<section class="section">
-<h2>Work Experience</h2>
-<ul>
-<li>Laser Machine Operator – Samsung Factory, Noida – 6 Months</li>
-<li>Hotel Captain (Maharashtra) – 1 Year</li> 
-<li>Haldiram’s Outlet Cashier – 10 Months</li>
-<li>Hotel Rajeshahi family restrorunt & Bar Cashier – 2 Year</li>
-</ul>
-</section>
+<h2>WORK EXPERIENCE</h2>
 
-<section class="section">
-<h2>Skills</h2>
-<div class="skills-grid">
-<div class="skill-box">
-<ul>
-<li>MS Word, Excel, PowerPoint</li>
-<li>HTML & CSS (Basic)</li>
-<li>Computer Operator</li>
-</ul>
+<div class="job">
+
+<h3>Bar Cashier & Inventory Incharge</h3>
+
+<div class="company">
+Hotel Rajeshahi Family Restaurant & Bar
 </div>
-<div class="skill-box">
+
+<div class="duration">
+2 Years Experience
+</div>
+
 <ul>
-<li>Hindi, Maithili, Bhojpuri</li>
-<li>Marathi</li>
-<li>Basic English</li>
+
+<li>Handled wine, whisky, and beer sales at the bar counter.</li>
+
+<li>Managed customer billing and daily cash transactions.</li>
+
+<li>Maintained liquor stock records and inventory reconciliation.</li>
+
+<li>Reported stock shortages and ensured proper stock management.</li>
+
+<li>Maintained a clean and organized counter area.</li>
+
+<li>Provided customer service in a fast-paced work environment.</li>
+
 </ul>
+
 </div>
+
+<div class="job">
+
+<h3>Counter Sales Executive</h3>
+
+<div class="company">
+Defence Bakery by DePam's Pvt. Ltd.
 </div>
+
+<div class="duration">
+6 Months Experience
+</div>
+
+<ul>
+
+<li>Handled counter sales, greeted customers, and took orders.</li>
+
+<li>Prepared bills and provided receipts to customers.</li>
+
+<li>Arranged products on shelves and in refrigerators.</li>
+
+<li>Received incoming stock and arranged inventory.</li>
+
+<li>Managed stock dispatch to other outlets.</li>
+
+<li>Packed customer orders and coordinated delivery dispatch.</li>
+
+</ul>
+
+</div>
+
 </section>
 
-<section class="section">
-<h2>Personal Profile</h2>
-<ul>
-<li>Father’s Name: Bishambar Paswan</li>
-<li>Date of Birth: 14-04-2002</li>
-<li>Marital Status: Married</li>
-</ul>
-</section>
+</main>
+
+</div>
 
 <footer>
-<p>© 2024 Chandan Kumar</p>
+
+© <span id="year"></span> Chandan Kumar
+| Professional Resume
+
 </footer>
 
+</article>
 </div>
+
+<!-- BACK TO TOP -->
+
+<button id="backTop"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+<i class="fas fa-arrow-up"></i>
+
+</button>
+
+<script>
+
+// AUTOMATIC YEAR
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+// DARK MODE
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const isDark =
+    document.body.classList.contains("dark");
+
+    localStorage.setItem(
+        "resumeTheme",
+        isDark ? "dark" : "light"
+    );
+
+    document.querySelector(".theme").innerHTML =
+    isDark
+    ? '<i class="fas fa-sun"></i> Light Mode'
+    : '<i class="fas fa-moon"></i> Dark Mode';
+}
+
+// REMEMBER THEME
+
+if(localStorage.getItem("resumeTheme") === "dark") {
+
+    document.body.classList.add("dark");
+
+    document.querySelector(".theme").innerHTML =
+    '<i class="fas fa-sun"></i> Light Mode';
+
+}
+
+// BACK TO TOP
+
+window.addEventListener("scroll",function() {
+
+    const button =
+    document.getElementById("backTop");
+
+    if(window.scrollY > 300) {
+
+        button.classList.add("show");
+
+    } else {
+
+        button.classList.remove("show");
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
